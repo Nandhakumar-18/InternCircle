@@ -1,0 +1,961 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who survived the Titanic? | InternCircle</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f1;color:#1a3347;font:17px/1.64 'Segoe UI',Arial,sans-serif}
+main{max-width:1060px;background:white;margin:auto;box-shadow:0 0 60px #253b4a09}
+article,header,footer{padding:24px clamp(20px,6vw,76px)}
+header{background:#102d41;color:#edf7fa;border-top:6px solid #edac66;padding-block:45px}
+header p:first-child{color:#9fdacc;letter-spacing:.15em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2,h3{line-height:1.17;text-wrap:balance}
+h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(36px,5vw,58px);font-weight:500;margin:16px 0}
+h2{font-size:clamp(27px,4vw,36px);margin:1.4em 0 .5em;padding-top:28px;border-top:2px solid #b4cec8}
+h3{font-size:21px;margin-top:1.6em;color:#116257}
+h2:first-child{margin-top:0;border:none}
+a{color:#116257;text-underline-offset:.2em}
+nav{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #d9e3e7;padding:16px clamp(20px,6vw,76px);font-size:14px;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+ol{padding-left:1.6em;margin-bottom:0}
+li{padding:4px 0 4px 6px}
+li::marker{color:#137360;font-weight:bold}
+header li::marker{color:#efb97b}
+summary{cursor:pointer;padding:9px 14px;background:#f0f5f6;color:#34526b;font-size:14px;font-weight:600}
+details{border:1px solid #dce5e9;border-radius:6px;overflow:hidden;margin:16px 0}
+pre{font:14px/1.6 Consolas,monospace;overflow:auto;margin:0;padding:15px;background:#f8fafb}
+.log{border-left:3px solid #adcbc6;margin:15px 0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;border-bottom:1px solid #e1e9eb;padding:8px 12px}
+thead th{background:#1a4054;color:white;font-weight:600;text-align:left}
+tbody tr:nth-child(even){background:#f4f8f8}
+.dataframe td,.dataframe th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dataframe tbody th:first-child,.dataframe thead th:first-child{text-align:left}
+img{display:block;width:100%;max-width:860px;height:auto;margin:24px auto}
+.findings{background:#eaf6f1;border-left:4px solid #177564;padding:4px 20px 20px;margin:20px 0}
+footer{font-size:14px;background:#edf3f4;color:#426071}
+@media print{body{background:white;font-size:11pt}article,header{padding:10px}nav,details{display:none}header,header p:first-child{background:white;color:#173044}th,td{font-size:9pt;padding:3px}thead th{color:#173044;background:#e1e8eb}h2,h3{break-after:avoid}img,tr,.findings{break-inside:avoid}table.dataframe{width:100%}.dataframe td,.dataframe th{font-size:7pt;padding:2px;white-space:normal}.scroll,pre{overflow:visible}pre{font-size:9pt;white-space:pre-wrap}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.code .hll { background-color: #ffffcc }
+.code { background: #f0f0f0; }
+.code .c { color: #60A0B0; font-style: italic } /* Comment */
+.code .err { border: 1px solid #F00 } /* Error */
+.code .k { color: #007020; font-weight: bold } /* Keyword */
+.code .o { color: #666 } /* Operator */
+.code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.code .cp { color: #007020 } /* Comment.Preproc */
+.code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.code .gd { color: #A00000 } /* Generic.Deleted */
+.code .ge { font-style: italic } /* Generic.Emph */
+.code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.code .gr { color: #F00 } /* Generic.Error */
+.code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.code .gi { color: #00A000 } /* Generic.Inserted */
+.code .go { color: #888 } /* Generic.Output */
+.code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.code .gs { font-weight: bold } /* Generic.Strong */
+.code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.code .gt { color: #04D } /* Generic.Traceback */
+.code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.code .kp { color: #007020 } /* Keyword.Pseudo */
+.code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.code .kt { color: #902000 } /* Keyword.Type */
+.code .m { color: #40A070 } /* Literal.Number */
+.code .s { color: #4070A0 } /* Literal.String */
+.code .na { color: #4070A0 } /* Name.Attribute */
+.code .nb { color: #007020 } /* Name.Builtin */
+.code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.code .no { color: #60ADD5 } /* Name.Constant */
+.code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.code .ne { color: #007020 } /* Name.Exception */
+.code .nf { color: #06287E } /* Name.Function */
+.code .nl { color: #002070; font-weight: bold } /* Name.Label */
+.code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.code .nv { color: #BB60D5 } /* Name.Variable */
+.code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.code .w { color: #BBB } /* Text.Whitespace */
+.code .mb { color: #40A070 } /* Literal.Number.Bin */
+.code .mf { color: #40A070 } /* Literal.Number.Float */
+.code .mh { color: #40A070 } /* Literal.Number.Hex */
+.code .mi { color: #40A070 } /* Literal.Number.Integer */
+.code .mo { color: #40A070 } /* Literal.Number.Oct */
+.code .sa { color: #4070A0 } /* Literal.String.Affix */
+.code .sb { color: #4070A0 } /* Literal.String.Backtick */
+.code .sc { color: #4070A0 } /* Literal.String.Char */
+.code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.code .s2 { color: #4070A0 } /* Literal.String.Double */
+.code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.code .sx { color: #C65D09 } /* Literal.String.Other */
+.code .sr { color: #235388 } /* Literal.String.Regex */
+.code .s1 { color: #4070A0 } /* Literal.String.Single */
+.code .ss { color: #517918 } /* Literal.String.Symbol */
+.code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.code .fm { color: #06287E } /* Name.Function.Magic */
+.code .vc { color: #BB60D5 } /* Name.Variable.Class */
+.code .vg { color: #BB60D5 } /* Name.Variable.Global */
+.code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.code .il { color: #40A070 } /* Literal.Number.Integer.Long */</style><main>
+<header id="top"><p><strong>Exploratory data analysis</strong> · InternCircle / Data Science &amp; AI / Project 01</p>
+<h1>Who survived the Titanic?</h1>
+<p>This analysis compares survival across 891 passenger records. Each rate uses the passengers in that group as its denominator.</p>
+<ol>
+<li>How did survival differ by recorded sex, and did the gap persist within each ticket class?</li>
+<li>How far apart were the survival rates for first, second and third class?</li>
+<li>Which age band had the highest survival rate, and does the answer change if we use only recorded ages?</li>
+</ol>
+</header>
+<nav><a href="#inspect">01 &nbsp; Inspection</a><a href="#clean">02 &nbsp; Cleaning</a><a href="#compare">03 &nbsp; Comparisons</a><a href="#answers">04 &nbsp; Findings</a></nav><article>
+<h2 id="inspect">01 / Inspect the passenger records</h2>
+<p>The <a href="https://github.com/mwaskom/seaborn-data/blob/master/titanic.csv">Seaborn Titanic CSV</a> is saved alongside the notebook so repeated runs use the same data. If the CSV is absent, the notebook reads the public copy online.</p>
+
+<details><summary>Python · Cell 01</summary><div class="code"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Markdown</span>
+
+<span class="n">source</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data/titanic.csv"</span><span class="p">)</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv"</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">source</span> <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows and </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</details>
+<pre class="log">891 rows and 15 columns</pre>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>survived</th>
+      <th>pclass</th>
+      <th>sex</th>
+      <th>age</th>
+      <th>sibsp</th>
+      <th>parch</th>
+      <th>fare</th>
+      <th>embarked</th>
+      <th>class</th>
+      <th>who</th>
+      <th>adult_male</th>
+      <th>deck</th>
+      <th>embark_town</th>
+      <th>alive</th>
+      <th>alone</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>3</td>
+      <td>male</td>
+      <td>22.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>7.2500</td>
+      <td>S</td>
+      <td>Third</td>
+      <td>man</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>Southampton</td>
+      <td>no</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>female</td>
+      <td>38.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>71.2833</td>
+      <td>C</td>
+      <td>First</td>
+      <td>woman</td>
+      <td>False</td>
+      <td>C</td>
+      <td>Cherbourg</td>
+      <td>yes</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>3</td>
+      <td>female</td>
+      <td>26.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>7.9250</td>
+      <td>S</td>
+      <td>Third</td>
+      <td>woman</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>Southampton</td>
+      <td>yes</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>female</td>
+      <td>35.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>53.1000</td>
+      <td>S</td>
+      <td>First</td>
+      <td>woman</td>
+      <td>False</td>
+      <td>C</td>
+      <td>Southampton</td>
+      <td>yes</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0</td>
+      <td>3</td>
+      <td>male</td>
+      <td>35.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>8.0500</td>
+      <td>S</td>
+      <td>Third</td>
+      <td>man</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>Southampton</td>
+      <td>no</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3>Column guide</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+  <th>Columns</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>survived, alive</td>
+  <td>Survival coded as 1 for yes and 0 for no, plus the same outcome in words</td>
+</tr>
+<tr>
+  <td>pclass, class</td>
+  <td>Ticket class as a number (1, 2, 3) and a label (First, Second, Third)</td>
+</tr>
+<tr>
+  <td>sex, age</td>
+  <td>Recorded sex and age in years, including fractional ages</td>
+</tr>
+<tr>
+  <td>sibsp, parch</td>
+  <td>Counts of siblings or spouses, and of parents or children, aboard</td>
+</tr>
+<tr>
+  <td>fare</td>
+  <td>Recorded ticket fare</td>
+</tr>
+<tr>
+  <td>embarked, embark_town</td>
+  <td>Departure port code and name (C for Cherbourg, Q for Queenstown, S for Southampton)</td>
+</tr>
+<tr>
+  <td>deck</td>
+  <td>Cabin deck letter</td>
+</tr>
+<tr>
+  <td>who, adult_male</td>
+  <td>Source grouping as man, woman or child, plus an adult male flag</td>
+</tr>
+<tr>
+  <td>alone</td>
+  <td>Whether the passenger had no listed relatives aboard</td>
+</tr>
+</tbody>
+</table></div>
+<p>The source already groups some ages in <em>who</em>. I use numeric ages to define explicit boundaries for the third question.</p>
+
+<details><summary>Python · Cell 02</summary><div class="code"><pre><span></span><span class="n">raw</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</details>
+<pre class="log">&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 15 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   survived     891 non-null    int64  
+ 1   pclass       891 non-null    int64  
+ 2   sex          891 non-null    object 
+ 3   age          714 non-null    float64
+ 4   sibsp        891 non-null    int64  
+ 5   parch        891 non-null    int64  
+ 6   fare         891 non-null    float64
+ 7   embarked     889 non-null    object 
+ 8   class        891 non-null    object 
+ 9   who          891 non-null    object 
+ 10  adult_male   891 non-null    bool   
+ 11  deck         203 non-null    object 
+ 12  embark_town  889 non-null    object 
+ 13  alive        891 non-null    object 
+ 14  alone        891 non-null    bool   
+dtypes: bool(2), float64(2), int64(4), object(7)
+memory usage: 92.4+ KB</pre>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>survived</th>
+      <td>891.0</td>
+      <td>0.38</td>
+      <td>0.49</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.0</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>pclass</th>
+      <td>891.0</td>
+      <td>2.31</td>
+      <td>0.84</td>
+      <td>1.00</td>
+      <td>2.00</td>
+      <td>3.00</td>
+      <td>3.0</td>
+      <td>3.00</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>714.0</td>
+      <td>29.70</td>
+      <td>14.53</td>
+      <td>0.42</td>
+      <td>20.12</td>
+      <td>28.00</td>
+      <td>38.0</td>
+      <td>80.00</td>
+    </tr>
+    <tr>
+      <th>sibsp</th>
+      <td>891.0</td>
+      <td>0.52</td>
+      <td>1.10</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.0</td>
+      <td>8.00</td>
+    </tr>
+    <tr>
+      <th>parch</th>
+      <td>891.0</td>
+      <td>0.38</td>
+      <td>0.81</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.0</td>
+      <td>6.00</td>
+    </tr>
+    <tr>
+      <th>fare</th>
+      <td>891.0</td>
+      <td>32.20</td>
+      <td>49.69</td>
+      <td>0.00</td>
+      <td>7.91</td>
+      <td>14.45</td>
+      <td>31.0</td>
+      <td>512.33</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="clean">02 / Clean the data</h2>
+<h3>Missing entries and repeated rows</h3>
+<p>I count duplicates before changing any fields. Dropping a column or replacing missing values can make previously different records look identical.</p>
+
+<details><summary>Python · Cell 03</summary><div class="code"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gaps</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s2">"Missing"</span><span class="p">:</span> <span class="n">count</span><span class="p">,</span>
+        <span class="s2">"Percent"</span><span class="p">:</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">count</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="p">})</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"Missing"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">gaps</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Repeated rows after the first occurrence:"</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</details>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing</th>
+      <th>Percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>deck</th>
+      <td>688</td>
+      <td>77.2</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>177</td>
+      <td>19.9</td>
+    </tr>
+    <tr>
+      <th>embarked</th>
+      <td>2</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>embark_town</th>
+      <td>2</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>sex</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>pclass</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>survived</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>fare</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>parch</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>sibsp</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>class</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>adult_male</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>who</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>alive</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>alone</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table></div>
+<pre class="log">Repeated rows after the first occurrence: 107</pre>
+<p>There are <strong>107 repeated rows</strong> beyond their first appearances. There is no passenger ID, name or ticket number to confirm that these refer to the same person. Removing every match could erase different passengers with similar details, so I keep all records.</p>
+<h3>Estimate ages within comparable groups</h3>
+<p>Age is missing for 177 passengers. A median is less sensitive to extreme ages than a mean. Grouping by class and sex allows the typical age to vary across the six groups. I save a flag before filling any gaps so the estimates can be excluded later.</p>
+
+<details><summary>Python · Cell 04</summary><div class="code"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"age_estimated"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
+<span class="n">ages</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"pclass"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">])[</span><span class="s2">"age"</span><span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">ages</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">])</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="s2">"Passengers"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="s2">"Known ages"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">:</span> <span class="s2">"Median age"</span><span class="p">}</span>
+<span class="p">))</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">ages</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"median"</span><span class="p">))</span>
+</pre></div>
+</details>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Passengers</th>
+      <th>Known ages</th>
+      <th>Median age</th>
+    </tr>
+    <tr>
+      <th>pclass</th>
+      <th>sex</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="2" valign="top">1</th>
+      <th>female</th>
+      <td>94</td>
+      <td>85</td>
+      <td>35.0</td>
+    </tr>
+    <tr>
+      <th>male</th>
+      <td>122</td>
+      <td>101</td>
+      <td>40.0</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">2</th>
+      <th>female</th>
+      <td>76</td>
+      <td>74</td>
+      <td>28.0</td>
+    </tr>
+    <tr>
+      <th>male</th>
+      <td>108</td>
+      <td>99</td>
+      <td>30.0</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">3</th>
+      <th>female</th>
+      <td>144</td>
+      <td>102</td>
+      <td>21.5</td>
+    </tr>
+    <tr>
+      <th>male</th>
+      <td>347</td>
+      <td>253</td>
+      <td>25.0</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3>Resolve the port and deck fields</h3>
+<p>Deck is missing in 688 of 891 rows (77.2%) and plays no part in these questions, so I remove that column. The two absent port codes receive the most frequent code. I derive the town from the code lookup so the two fields agree. These two ports are estimates.</p>
+
+<details><summary>Python · Cell 05</summary><div class="code"><pre><span></span><span class="n">ports</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s2">"embarked"</span><span class="p">,</span> <span class="s2">"embark_town"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="n">port_names</span> <span class="o">=</span> <span class="n">ports</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"embarked"</span><span class="p">)[</span><span class="s2">"embark_town"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">port_names</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_unique</span>
+
+<span class="n">common_port</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"embarked"</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"embarked"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"embarked"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">common_port</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"embark_town"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"embark_town"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"embarked"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">port_names</span><span class="p">))</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"deck"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Most frequent port:"</span><span class="p">,</span> <span class="n">common_port</span><span class="p">,</span> <span class="n">port_names</span><span class="p">[</span><span class="n">common_port</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Repeated rows in cleaned fields:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"age_estimated"</span><span class="p">)</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</details>
+<pre class="log">Most frequent port: S Southampton
+Repeated rows in cleaned fields: 118</pre>
+<h3>Check types and totals</h3>
+<p>The cleaned fields now have 118 repeated rows. This increase illustrates why matching values alone are weak evidence of duplicate passengers. Ticket class is ordered, and the outcome stays numeric so its mean gives a survival proportion.</p>
+
+<details><summary>Python · Cell 06</summary><div class="code"><pre><span></span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"survived"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="s2">"sibsp"</span><span class="p">,</span> <span class="s2">"parch"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="n">numbers</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">numbers</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"pclass"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"pclass"</span><span class="p">],</span> <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">ordered</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"embarked"</span><span class="p">,</span> <span class="s2">"embark_town"</span><span class="p">,</span> <span class="s2">"who"</span><span class="p">,</span> <span class="s2">"alive"</span><span class="p">]:</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"category"</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">==</span> <span class="mi">891</span>
+<span class="k">assert</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="k">assert</span> <span class="n">df</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">df</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">]</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">]</span> <span class="o">==</span> <span class="n">df</span><span class="p">[</span><span class="s2">"alive"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing values left:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overall: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">survived</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2"> survived (</span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">survived</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+</pre></div>
+</details>
+<pre class="log">survived            int64
+pclass           category
+sex              category
+age               float64
+sibsp               int64
+parch               int64
+fare              float64
+embarked         category
+class            category
+who              category
+adult_male           bool
+embark_town      category
+alive            category
+alone                bool
+age_estimated        bool
+Missing values left: 0
+Overall: 342 of 891 survived (38.4%).</pre>
+<h2 id="compare">03 / Compare survival rates</h2>
+<p>I count passengers and survivors for each group, then rank groups by survival rate. For age, each interval includes its upper boundary. For example, age 12 belongs to the first band and 12.5 belongs to the second.</p>
+
+<details><summary>Python · Cell 07</summary><div class="code"><pre><span></span><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"0–12"</span><span class="p">,</span> <span class="s2">"Over 12 to 18"</span><span class="p">,</span> <span class="s2">"Over 18 to 40"</span><span class="p">,</span> <span class="s2">"Over 40 to 60"</span><span class="p">,</span> <span class="s2">"Over 60"</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"age_band"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+                        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">include_lowest</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">by</span><span class="p">):</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">by</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"survived"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">Passengers</span><span class="o">=</span><span class="s2">"size"</span><span class="p">,</span> <span class="n">Survivors</span><span class="o">=</span><span class="s2">"sum"</span><span class="p">,</span> <span class="n">Rate</span><span class="o">=</span><span class="s2">"mean"</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="n">table</span><span class="o">.</span><span class="n">Passengers</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">table</span><span class="o">.</span><span class="n">Survivors</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">frame</span><span class="o">.</span><span class="n">survived</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">table</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"Rate"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_rates</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Rate</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">Rate</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">)))</span>
+
+<span class="n">by_sex</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">)</span>
+<span class="n">by_class</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"pclass"</span><span class="p">)</span>
+<span class="n">by_age</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"age_band"</span><span class="p">)</span>
+</pre></div>
+</details>
+<h3>How large are the differences?</h3>
+<p>The bars share a 0–100% scale. Class and age appear in their natural order to make changes between adjacent groups easier to see.</p>
+
+<details><summary>Python · Cell 08</summary><div class="code"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">6.2</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">6.4</span><span class="p">,</span> <span class="mf">7.4</span><span class="p">,</span> <span class="mf">8.4</span><span class="p">,</span> <span class="mf">9.4</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">]</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"First class"</span><span class="p">,</span> <span class="s2">"Second class"</span><span class="p">,</span> <span class="s2">"Third class"</span><span class="p">,</span>
+         <span class="s2">"0–12 years"</span><span class="p">,</span> <span class="s2">"Over 12 to 18"</span><span class="p">,</span> <span class="s2">"Over 18 to 40"</span><span class="p">,</span> <span class="s2">"Over 40 to 60"</span><span class="p">,</span> <span class="s2">"Over 60"</span><span class="p">]</span>
+<span class="n">rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">by_sex</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span> <span class="n">by_class</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(),</span>
+                   <span class="n">by_age</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()])[</span><span class="s2">"Rate"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#176857"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"#27598B"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"#A64D22"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">5</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">rates</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.62</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rate</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span> <span class="k">for</span> <span class="n">rate</span> <span class="ow">in</span> <span class="n">rates</span><span class="p">],</span>
+             <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#162D43"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">%"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">20</span><span class="p">)])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_axisbelow</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DEE6EC"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"#243B51"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[:]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Share of each passenger group that survived"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+             <span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#162D43"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</details>
+<img alt="Survival rates across sex, ticket class and age groups. Exact rates follow in tables." src="data:image/png;base64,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">
+<h3>1 / Recorded sex</h3>
+<p>I also compare female and male passengers within each class to see whether the overall pattern holds across ticket classes.</p>
+
+<details><summary>Python · Cell 09</summary><div class="code"><pre><span></span><span class="n">show_rates</span><span class="p">(</span><span class="n">by_sex</span><span class="p">)</span>
+<span class="n">within</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="p">[</span><span class="s2">"pclass"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">])</span><span class="o">.</span><span class="n">Rate</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="s2">"sex"</span><span class="p">)</span>
+<span class="n">within</span><span class="p">[</span><span class="s2">"Gap (percentage points)"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">within</span><span class="o">.</span><span class="n">female</span> <span class="o">-</span> <span class="n">within</span><span class="o">.</span><span class="n">male</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">within</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">female</span><span class="o">=</span><span class="n">within</span><span class="o">.</span><span class="n">female</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">),</span>
+                      <span class="n">male</span><span class="o">=</span><span class="n">within</span><span class="o">.</span><span class="n">male</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</details>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Passengers</th>
+      <th>Survivors</th>
+      <th>Rate</th>
+    </tr>
+    <tr>
+      <th>sex</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>female</th>
+      <td>314</td>
+      <td>233</td>
+      <td>74.2%</td>
+    </tr>
+    <tr>
+      <th>male</th>
+      <td>577</td>
+      <td>109</td>
+      <td>18.9%</td>
+    </tr>
+  </tbody>
+</table></div>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sex</th>
+      <th>female</th>
+      <th>male</th>
+      <th>Gap (percentage points)</th>
+    </tr>
+    <tr>
+      <th>pclass</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>96.8%</td>
+      <td>36.9%</td>
+      <td>59.9</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>92.1%</td>
+      <td>15.7%</td>
+      <td>76.4</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>50.0%</td>
+      <td>13.5%</td>
+      <td>36.5</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Female passengers had higher survival in every class. The gap was widest in second class, where 70 of 76 female passengers and 17 of 108 male passengers survived.</p>
+<h3>2 / Ticket class</h3>
+<p>Third class had more than twice as many passengers as first class. Comparing rates accounts for that difference in group size.</p>
+
+<details><summary>Python · Cell 10</summary><div class="code"><pre><span></span><span class="n">show_rates</span><span class="p">(</span><span class="n">by_class</span><span class="p">)</span>
+<span class="n">difference</span> <span class="o">=</span> <span class="n">by_class</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Rate"</span><span class="p">]</span> <span class="o">-</span> <span class="n">by_class</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"Rate"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"First vs third class: </span><span class="si">{</span><span class="n">difference</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> percentage points"</span><span class="p">)</span>
+</pre></div>
+</details>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Passengers</th>
+      <th>Survivors</th>
+      <th>Rate</th>
+    </tr>
+    <tr>
+      <th>pclass</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>216</td>
+      <td>136</td>
+      <td>63.0%</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>184</td>
+      <td>87</td>
+      <td>47.3%</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>491</td>
+      <td>119</td>
+      <td>24.2%</td>
+    </tr>
+  </tbody>
+</table></div>
+<pre class="log">First vs third class: 38.7 percentage points</pre>
+<p>First class had 136 survivors among 216 passengers. Third class had 119 survivors among 491 passengers.</p>
+<h3>3 / Age band</h3>
+<p>I check the ranking twice because every estimated age falls in the same band, over 18 through 40.</p>
+
+<details><summary>Python · Cell 11</summary><div class="code"><pre><span></span><span class="n">show_rates</span><span class="p">(</span><span class="n">by_age</span><span class="p">)</span>
+<span class="n">recorded</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"age_estimated"</span><span class="p">]]</span>
+<span class="n">known</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="s2">"age_band"</span><span class="p">)</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Recorded ages"</span><span class="p">:</span> <span class="n">known</span><span class="o">.</span><span class="n">Passengers</span><span class="p">,</span>
+    <span class="s2">"Estimated ages"</span><span class="p">:</span> <span class="n">by_age</span><span class="o">.</span><span class="n">Passengers</span> <span class="o">-</span> <span class="n">known</span><span class="o">.</span><span class="n">Passengers</span><span class="p">,</span>
+    <span class="s2">"Recorded only"</span><span class="p">:</span> <span class="n">known</span><span class="o">.</span><span class="n">Rate</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">),</span>
+    <span class="s2">"With estimates"</span><span class="p">:</span> <span class="n">by_age</span><span class="o">.</span><span class="n">Rate</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">)</span>
+<span class="p">})</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">known</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">by_age</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</details>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Passengers</th>
+      <th>Survivors</th>
+      <th>Rate</th>
+    </tr>
+    <tr>
+      <th>age_band</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0–12</th>
+      <td>69</td>
+      <td>40</td>
+      <td>58.0%</td>
+    </tr>
+    <tr>
+      <th>Over 12 to 18</th>
+      <td>70</td>
+      <td>30</td>
+      <td>42.9%</td>
+    </tr>
+    <tr>
+      <th>Over 40 to 60</th>
+      <td>128</td>
+      <td>50</td>
+      <td>39.1%</td>
+    </tr>
+    <tr>
+      <th>Over 18 to 40</th>
+      <td>602</td>
+      <td>217</td>
+      <td>36.0%</td>
+    </tr>
+    <tr>
+      <th>Over 60</th>
+      <td>22</td>
+      <td>5</td>
+      <td>22.7%</td>
+    </tr>
+  </tbody>
+</table></div>
+<div class="scroll"><table  class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Recorded ages</th>
+      <th>Estimated ages</th>
+      <th>Recorded only</th>
+      <th>With estimates</th>
+    </tr>
+    <tr>
+      <th>age_band</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0–12</th>
+      <td>69</td>
+      <td>0</td>
+      <td>58.0%</td>
+      <td>58.0%</td>
+    </tr>
+    <tr>
+      <th>Over 12 to 18</th>
+      <td>70</td>
+      <td>0</td>
+      <td>42.9%</td>
+      <td>42.9%</td>
+    </tr>
+    <tr>
+      <th>Over 18 to 40</th>
+      <td>425</td>
+      <td>177</td>
+      <td>38.8%</td>
+      <td>36.0%</td>
+    </tr>
+    <tr>
+      <th>Over 40 to 60</th>
+      <td>128</td>
+      <td>0</td>
+      <td>39.1%</td>
+      <td>39.1%</td>
+    </tr>
+    <tr>
+      <th>Over 60</th>
+      <td>22</td>
+      <td>0</td>
+      <td>22.7%</td>
+      <td>22.7%</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Among passengers over 18 through 40, survival falls from 38.8% to 36.0% when the estimates are included. Only 52 of the 177 passengers with missing ages survived. Assigning all of them to this band pulls its rate down. Just 22 passengers were over 60, so a few outcomes could change that rate substantially.</p>
+<h2 id="answers">04 / Three findings</h2>
+
+<details><summary>Python · Cell 12</summary><div class="code"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">Rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">Survivors</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">Passengers</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">)"</span>
+
+<span class="n">female</span><span class="p">,</span> <span class="n">male</span> <span class="o">=</span> <span class="n">by_sex</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"female"</span><span class="p">],</span> <span class="n">by_sex</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"male"</span><span class="p">]</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">third</span> <span class="o">=</span> <span class="n">by_class</span><span class="o">.</span><span class="n">Rate</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">by_age</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">findings</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="sa">f</span><span class="s2">"Survival was </span><span class="si">{</span><span class="n">result</span><span class="p">(</span><span class="n">female</span><span class="p">)</span><span class="si">}</span><span class="s2"> for female passengers and "</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="p">(</span><span class="n">male</span><span class="p">)</span><span class="si">}</span><span class="s2"> for male passengers, with higher female survival in every class."</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"Survival was </span><span class="si">{</span><span class="n">first</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> in first class, </span><span class="si">{</span><span class="n">second</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> in second and </span><span class="si">{</span><span class="n">third</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> in third, "</span>
+    <span class="sa">f</span><span class="s2">"a difference of </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">difference</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> percentage points between first and third."</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"Passengers aged </span><span class="si">{</span><span class="n">by_age</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> had the highest survival rate at </span><span class="si">{</span><span class="n">result</span><span class="p">(</span><span class="n">top</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="sa">f</span><span class="s2">"and still ranked first when only "</span>
+    <span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">recorded</span><span class="p">)</span><span class="si">}</span><span class="s2"> recorded ages were used."</span>
+<span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">findings</span><span class="p">,</span> <span class="mi">1</span><span class="p">))))</span>
+</pre></div>
+</details>
+<div class="findings"><ol>
+<li>Survival was 74.2% (233 of 314) for female passengers and 18.9% (109 of 577) for male passengers, with higher female survival in every class.</li>
+<li>Survival was 63.0% in first class, 47.3% in second and 24.2% in third, a difference of 38.7 percentage points between first and third.</li>
+<li>Passengers aged 0–12 had the highest survival rate at 58.0% (40 of 69) and still ranked first when only the 714 recorded ages were used.</li>
+</ol>
+</div>
+<p>These figures describe the passengers in this dataset. Age, sex and class overlap, and the comparisons cannot establish what caused any individual to survive.</p>
+
+</article><footer>InternCircle &nbsp; / &nbsp; Data Science &amp; AI &nbsp; / &nbsp; Project 01 &nbsp; · &nbsp; <a href="#top">Back to questions</a></footer></main></html>

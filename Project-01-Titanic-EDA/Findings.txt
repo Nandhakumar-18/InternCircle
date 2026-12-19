@@ -1,0 +1,9 @@
+Titanic survival | Three findings
+
+1. Survival was 74.2% (233 of 314) for female passengers and 18.9% (109 of 577) for male passengers, with higher female survival in every class.
+
+2. Survival was 63.0% in first class, 47.3% in second and 24.2% in third, a difference of 38.7 percentage points between first and third.
+
+3. Passengers aged 0–12 had the highest survival rate at 58.0% (40 of 69) and still ranked first when only the 714 recorded ages were used.
+
+These comparisons describe 891 passenger records and do not establish causation. Missing ages were filled with class and sex group medians.
