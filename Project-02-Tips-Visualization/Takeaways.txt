@@ -1,0 +1,13 @@
+Restaurant bills and tips | Seaborn Tips dataset | 244 meals
+
+1. 171 of 244 bills (70%) were at least $10 but under $25.
+
+2. The median tip was $3.15 on Sunday and $2.75 on Saturday.
+
+3. The median tip was $2.09 for bills under $20 and $3.55 for bills of $20 or more.
+
+4. Bill and tip had the strongest linear association (Pearson r = 0.68).
+
+5. All 163 weekend meals were dinners, while 61 of 62 Thursday meals were lunches.
+
+The service mix varies by day. These comparisons describe this sample and cannot isolate the effect of the day or the meal service.
