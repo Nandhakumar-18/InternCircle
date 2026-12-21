@@ -1,0 +1,4 @@
+segment,buyers,orders,revenue_inr,share_pct
+Top 10%,50,1330,2921434,39.3569
+Next 10%,50,561,1174061,15.8167
+Remaining 80%,400,1709,3327438,44.8265
