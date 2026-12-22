@@ -1,0 +1,5 @@
+feature,importance
+sex,0.59856978
+pclass,0.20820859
+fare,0.09881506
+age,0.09440656
