@@ -1,5 +1,7 @@
 # Titanic survival explorer
 
+[Open the live app](https://interncircle-titanic-nandhakumar.streamlit.app/)  |  [View the prediction screenshot](screenshots/prediction.png)
+
 InternCircle · Data Science & AI · Project 05
 
 This Streamlit app uses the [Project 4 decision tree](../Project-04-Titanic-Classifier) to explore survival estimates for historical passenger profiles.
