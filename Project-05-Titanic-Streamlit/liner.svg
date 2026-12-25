@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 205" fill="none">
+ <defs>
+  <pattern id="ports" width="11" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.45" fill="#ffdc92"/></pattern>
+  <pattern id="windows" width="9" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="1" width="5" height="5" rx="1" fill="#163651"/></pattern>
+  <g id="stack" transform="skewX(10)"><path d="M0 0h21v-34H0Z" fill="#eda24d"/><path d="M0-25h21v-10H0Z" fill="#11273a"/><path d="M2-24V0" stroke="#ffe09c" stroke-width="3"/></g>
+  <path id="bird" d="M0 0q6-1 9 5 2-6 9-7" stroke="#dbebe8" stroke-linecap="round" stroke-width="1.6"/>
+ </defs>
+ <circle cx="384" cy="96" r="78" fill="#f6be72"/>
+ <g stroke-linecap="round" stroke="#ffdc9f" opacity=".8"><path d="M399 67h91m-72 6h52M283 55h61m-85 6h77M392 94h115" stroke-width="2"/></g>
+ <g stroke="#96b7c4" stroke-linecap="round" opacity=".45"><path d="M43 103h63m-29-7h71m66-66h72M125 49h38M509 120h37"/></g>
+ <use href="#bird" x="178" y="28"/><use href="#bird" x="209" y="41"/><use href="#bird" x="478" y="38"/>
+ <g transform="translate(0 6)">
+ <path d="m64 133 60-82 317-14 57 92M85 137l39-66 73 58m180-6 64-69 34 77" stroke="#c3d3d7" stroke-width="1"/>
+ <path d="M124 136V45m317 95V30" stroke="#0e202f" stroke-width="3"/>
+ <path d="M442 33l-17 3 17 4Z" fill="#db6444"/>
+ <use href="#stack" x="192" y="104"/><use href="#stack" x="247" y="101"/><use href="#stack" x="302" y="98"/><use href="#stack" x="357" y="95"/>
+ <path d="m85 137 4-11 35-1v-10l41-2v-11l225-12v10l23 1v10l19 2v9l43-2v18Z" fill="#f3eed7"/>
+ <path d="M172 106l210-11v7l-210 11Zm-40 12 273-14v7l-273 14Zm-18 10 310-14v8l-310 15Z" fill="url(#windows)"/>
+ <path d="m49 129 91 3 302-14 79-8-32 48-14 7H103l-30-14Z" fill="#081b30"/>
+ <path d="m49 129 91 3 302-14 79-8" stroke="#f9b966" stroke-width="2"/>
+ <path d="m78 137 91 1 280-14 58-6-7 11-407 17Z" fill="url(#ports)"/>
+ <path d="m90 159 395-6-11 12H103Z" fill="#ce6449"/>
+ <path d="m42 163 90-1 350-1 63-12-34 16 27 2-89 9-325 2Z" fill="#4e9aa7"/>
+ <path d="M80 160h88l22 3h235l37-4 23-2 34-10-23 13-42 5H127Z" fill="#d4e3dc"/>
+ <g stroke-linecap="round" stroke-width="2.5"><path d="M33 171h125m103 5h73m-219 7h100m236-3h78M360 171h79m-157 12h84" stroke="#65aab1"/><path d="M18 183h57m133-13h43m206-2h28m-90 17h35" stroke="#e3c994"/></g>
+ </g>
+</svg>

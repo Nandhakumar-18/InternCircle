@@ -1,0 +1,67 @@
+[data-testid="stAppViewContainer"], .stApp {background:#f3f5f4; color:#142f41; color-scheme:light}
+[data-testid="stHeader"] {background:transparent}
+.stMainBlockContainer {max-width:1120px; padding:3.25rem 2rem 2rem}
+.masthead {display:flex; align-items:center; justify-content:space-between; background:#10354a;
+  border-radius:18px; color:white; overflow:hidden; position:relative; min-height:196px}
+.masthead .intro {padding:30px 0 30px 36px; width:57%; position:relative; z-index:1}
+.masthead img {width:46%; position:absolute; right:1%; bottom:4%}
+.masthead .voyage,.label {font:700 11px/1.4 "Segoe UI",sans-serif;letter-spacing:2px;color:#f9c17b}
+.masthead h1 {font:normal clamp(32px,3.6vw,47px)/1.1 Georgia,serif; letter-spacing:-1.2px;
+  margin:13px 0 10px; padding:0; color:#fffdf6}
+.masthead p {font-size:16px; color:#d7e7ea; margin:0; max-width:430px; line-height:1.5}
+.st-key-controls,.st-key-outcome {padding:25px 28px!important; background:white; border:1px solid #d9e3e5!important; border-radius:16px!important; min-height:450px; color:#15354a}
+.label {color:#176c69;letter-spacing:1.6px}
+.st-key-controls h2,.st-key-outcome h2 {font:normal 29px/1.12 Georgia,serif; color:#15354a; margin:7px 0 3px; padding:0}
+.st-key-controls label p {font-size:14px;color:#15354a;font-weight:550}
+.st-key-controls div[role="radiogroup"] {gap:13px; min-height:40px; align-items:center}
+.st-key-controls div[role="radiogroup"] label {margin:0}
+.st-key-controls div[role="radiogroup"] p {font-weight:400}
+.st-key-controls div[data-baseweb="select"]>div {background:#f4f7f8;color:#183849}
+.st-key-controls [data-testid="stRadio"] label:has(input:checked)>div:first-child {background:#00766e}
+.st-key-controls [data-testid="stSliderThumbValue"] {color:#006d65;font-weight:600}
+.st-key-controls [role="slider"] {background:#00766e}
+.st-key-controls [data-baseweb="slider"]>div:first-child>div {background:#d2e3e3}
+.st-key-controls button {min-height:44px;border-radius:9px;font-weight:600}
+.st-key-controls button[kind="primary"] {background:#006c66;border:1px solid #006c66;color:white}
+.st-key-controls button[kind="primary"]:hover {background:#005750}
+.st-key-controls button[kind="secondary"] {background:white;color:#1b4356;border-color:#b5c9cb}
+.st-key-outcome [data-testid="stMetricValue"] {font-size:60px; font-weight:600; line-height:1.06; color:#006d65;letter-spacing:-2px}
+.st-key-outcome [data-testid="stCaptionContainer"] p {color:#506978;font-size:14px;line-height:1.5}
+.st-key-outcome details {color:#183849;background:white;border-color:#dee7e7}
+.st-key-outcome details summary p {font-weight:550;color:#17465d}
+.st-key-outcome details a {color:#006d65}
+.meter {height:10px;border-radius:8px;background:#dfebeb;overflow:hidden}
+.meter>div {height:100%;background:#00766e;border-radius:8px}
+.scale,.note {display:flex;justify-content:space-between;color:#516b78;font-size:13px;line-height:1.5}
+.scale {margin:6px 0 12px}
+.ticket {background:#eff6f4;padding:9px 12px;border-radius:7px;color:#175a56;font-size:14px;font-weight:600}
+.explanation {margin-top:16px;line-height:1.45;color:#183849;font-size:16px}
+.note {gap:12px;flex-wrap:wrap;padding:2px 4px;font-weight:600}
+.note span {font-weight:400}
+@media(max-width:980px){
+  .stMainBlockContainer {padding-left:1rem;padding-right:1rem}
+  .st-key-controls,.st-key-outcome {padding:20px!important}
+  .masthead .intro {padding-left:24px}
+}
+@media(max-width:760px){
+  .stMainBlockContainer {padding-top:3.25rem}
+  .masthead {display:block}
+  .masthead .intro {padding:21px 20px 0;width:100%}
+  .masthead h1 {font-size:30px;letter-spacing:-.8px}
+  .masthead p {font-size:14px}
+  .masthead img {display:block;position:static;width:73%;margin:0 6px 3px auto}
+  .st-key-controls,.st-key-outcome{min-height:0}
+  .st-key-controls [data-testid="stHorizontalBlock"] {flex-wrap:nowrap;gap:12px}
+  .st-key-controls [data-testid="stColumn"] {min-width:0!important}
+  .note {display:block;font-size:12px}
+  .note span{display:block}
+}
+
+[data-testid="stAppDeployButton"] {display:none}
+.st-key-controls [data-baseweb="slider"] div[style*="height: 0.25rem"] {filter:hue-rotate(170deg) saturate(.7) brightness(.89)}
+.st-key-outcome .caution {color:#506978; font-size:14px;line-height:1.5; margin:0}
+@media(min-width:990px){.st-key-controls,.st-key-outcome {min-height:490px}.st-key-controls [data-testid="stSlider"] {margin:6px 0}}
+@media(prefers-color-scheme:dark){
+  .st-key-controls [data-baseweb="select"] svg {fill:#15354a}
+  .st-key-controls [data-testid="stSliderTickBar"] span,.st-key-outcome details p {color:#375369}
+}
